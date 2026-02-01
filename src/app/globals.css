@@ -1,2 +1,22 @@
 @import "tailwindcss";
+@config "../../tailwind.config.ts";
+/* @tailwind base;
+@tailwind components;
+@tailwind utilities; */
 
+@layer utilities {
+  .font-geist {
+    font-family: var(--font-geist, system-ui);
+  }
+
+  .font-instrument {
+    font-family: var(--font-instrument, serif);
+  }
+  .font-barlow {
+    font-family: var(--font-barlow, Barlow);
+  }
+}
+
+@theme {
+  --font-display: "Poppins", "serif";
+}
