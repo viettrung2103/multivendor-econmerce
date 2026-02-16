@@ -5,6 +5,9 @@ import { Geist, Instrument_Serif, Barlow } from "next/font/google";
 // global css
 import "./globals.css";
 
+// Theme provider
+import { ThemeProvider } from "next-themes";
+
 // const geistSans = Geist({
 //   variable: "--font-geist-sans",
 //   subsets: ["latin"],
@@ -46,12 +49,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
         className={`
         ${geist.variable} ${instrumentSerif.variable} ${barlowFont.variable} antialiased`}
       >
-        {children}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
